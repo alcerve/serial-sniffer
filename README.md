@@ -8,6 +8,20 @@ diseño gráfico y la experiencia de uso** de cada tecnología sobre una base id
 > las tramas en ambos sentidos (TX/RX) con marca de tiempo y, después, **analizar qué protocolo
 > se está usando**.
 
+## Lanzador rápido (Windows)
+
+Doble clic en **`lanzar.bat`** (raíz del proyecto) y elige la aplicación que quieras ver. Se encarga
+de instalar las dependencias la primera vez y de arrancar cada app:
+
+```
+1. C# / Avalonia        ->  dotnet run
+2. Python / PySide6     ->  venv + pip install + python main.py
+3. Tauri (Rust + web)   ->  npm install + npm run tauri dev
+4. Electron             ->  npm install + npm run dev
+```
+
+La primera ejecución de cada app tarda más (descarga de paquetes); las siguientes son rápidas.
+
 ## Las 4 aplicaciones
 
 Cada aplicación está en `apps/<nombre>` y cumple la misma [especificación común](docs/ESPECIFICACION.md).

@@ -11,6 +11,16 @@ Cada cambio relevante se anota aquí, con la versión y la fecha (formato `AAAA-
 
 ---
 
+## v0.3.0 — 2026-12-29 — Lanzador de doble clic
+
+**Autor:** lead (agente)
+
+- `lanzar.bat` en la raíz: menú para arrancar cualquiera de las 4 apps con doble clic.
+- Se encarga de instalar dependencias la primera vez (nuget/pip/npm) y de arrancar la app elegida.
+- `README.md` actualizado con la sección "Lanzador rápido (Windows)".
+
+---
+
 ## v0.2.0 — 2026-12-29 — Implementación de las 4 aplicaciones
 
 **Autor:** lead (agente) + subagentes (app-csharp, app-python, app-tauri, app-electron)
