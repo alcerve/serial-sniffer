@@ -21,6 +21,7 @@ build/
 
 # ---- Node / Electron / Tauri (frontend) ----
 node_modules/
+.pnpm-store/
 npm-debug.log*
 yarn-error.log*
 pnpm-debug.log*
