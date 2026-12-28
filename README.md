@@ -37,10 +37,10 @@ serial-sniffer/
 ## Estado
 
 - [x] Esqueleto del repositorio y especificación común
-- [ ] Aplicación C# / Avalonia
-- [ ] Aplicación Python / PySide6
-- [ ] Aplicación Tauri
-- [ ] Aplicación Electron
+- [x] Aplicación C# / Avalonia
+- [x] Aplicación Python / PySide6
+- [x] Aplicación Tauri
+- [x] Aplicación Electron
 
 ## Licencia
 

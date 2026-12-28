@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:"
+    />
+    <title>Serial Frame Sniffer</title>
+  </head>
+  <body>
+    <div class="app">
+      <!-- Zona superior: configuracion de conexion -->
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-dot"></span>
+          <h1>Serial Frame Sniffer</h1>
+        </div>
+
+        <div class="config">
+          <div class="field">
+            <label for="port-select">Puerto</label>
+            <div class="port-row">
+              <select id="port-select" aria-label="Puerto"></select>
+              <button id="btn-refresh" class="btn" type="button">Refrescar</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="baud-select">Baudios</label>
+            <select id="baud-select">
+              <option>9600</option>
+              <option>19200</option>
+              <option>38400</option>
+              <option>57600</option>
+              <option selected>115200</option>
+              <option>230400</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="data-bits-select">Datos</label>
+            <select id="data-bits-select">
+              <option>7</option>
+              <option selected>8</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="parity-select">Paridad</label>
+            <select id="parity-select">
+              <option value="none" selected>Ninguna</option>
+              <option value="even">Par</option>
+              <option value="odd">Impar</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="stop-bits-select">Stop</label>
+            <select id="stop-bits-select">
+              <option value="1" selected>1</option>
+              <option value="2">2</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="flow-select">Control de flujo</label>
+            <select id="flow-select">
+              <option value="none" selected>Ninguno</option>
+              <option value="rtscts">RTS-CTS</option>
+              <option value="xonxoff">XON-XOFF</option>
+            </select>
+          </div>
+
+          <button id="btn-connect" class="btn btn-primary" type="button">Conectar</button>
+
+          <div class="field sim-field">
+            <label class="switch" for="sim-toggle">
+              <input id="sim-toggle" type="checkbox" />
+              <span class="slider"></span>
+            </label>
+            <span class="sim-label">Simulación</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Zona central: vista de tramas -->
+      <main class="frames">
+        <div class="filters">
+          <select id="dir-filter" aria-label="Filtro por dirección">
+            <option value="all" selected>Todo</option>
+            <option value="tx">Solo TX</option>
+            <option value="rx">Solo RX</option>
+          </select>
+          <input id="search-input" type="text" placeholder="Buscar en hex o ASCII…" />
+        </div>
+
+        <div class="frame-table-wrap" id="frame-scroll">
+          <table class="frame-table">
+            <thead>
+              <tr>
+                <th class="col-idx">#</th>
+                <th class="col-time">Hora</th>
+                <th class="col-dir">Dir</th>
+                <th class="col-len">Longitud</th>
+                <th class="col-hex">Hexadecimal</th>
+                <th class="col-ascii">ASCII</th>
+              </tr>
+            </thead>
+            <tbody id="frame-tbody"></tbody>
+          </table>
+          <div id="empty-state" class="empty-state">Sin tramas. Conecta un puerto o activa la simulación.</div>
+        </div>
+      </main>
+
+      <!-- Zona inferior: estado + controles -->
+      <footer class="bottombar">
+        <div class="status">
+          <span id="status-dot" class="status-dot status-off"></span>
+          <span id="status-text">Desconectado</span>
+          <span class="sep"></span>
+          <span>bytes RX: <b id="bytes-rx">0</b></span>
+          <span>bytes TX: <b id="bytes-tx">0</b></span>
+          <span>tramas: <b id="frame-count">0</b></span>
+          <span>tramas/s: <b id="fps">0</b></span>
+          <span id="status-msg" class="status-msg"></span>
+        </div>
+
+        <div class="controls">
+          <button id="btn-pause" class="btn" type="button">Pausar</button>
+          <button id="btn-clear" class="btn" type="button">Limpiar</button>
+          <button id="btn-save" class="btn" type="button">Guardar captura</button>
+          <input id="send-input" type="text" placeholder="Texto o bytes hex para enviar (TX)…" />
+          <button id="btn-send" class="btn btn-primary" type="button">Enviar</button>
+        </div>
+      </footer>
+    </div>
+
+    <script type="module" src="./src/main.ts"></script>
+  </body>
+</html>

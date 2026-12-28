@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Serial Frame Sniffer</title>
+    <link rel="stylesheet" href="/src/styles.css" />
+  </head>
+  <body>
+    <div id="app">
+      <header class="app-header">
+        <h1>Serial Frame Sniffer</h1>
+        <span class="app-subtitle">Monitor de tramas de puerto serie</span>
+      </header>
+
+      <!-- Zona 1: configuración de conexión -->
+      <section class="zone zone-top">
+        <div class="controls">
+          <div class="control-group">
+            <label for="port-select">Puerto</label>
+            <select id="port-select"></select>
+            <button id="refresh-button" class="btn" title="Refrescar lista de puertos">Refrescar</button>
+          </div>
+          <div class="control-group">
+            <label for="baud-select">Baudios</label>
+            <select id="baud-select">
+              <option value="9600">9600</option>
+              <option value="19200">19200</option>
+              <option value="38400">38400</option>
+              <option value="57600">57600</option>
+              <option value="115200" selected>115200</option>
+              <option value="230400">230400</option>
+            </select>
+          </div>
+          <div class="control-group">
+            <label for="databits-select">Datos</label>
+            <select id="databits-select">
+              <option value="7">7</option>
+              <option value="8" selected>8</option>
+            </select>
+          </div>
+          <div class="control-group">
+            <label for="parity-select">Paridad</label>
+            <select id="parity-select">
+              <option value="none" selected>Ninguna</option>
+              <option value="even">Par</option>
+              <option value="odd">Impar</option>
+            </select>
+          </div>
+          <div class="control-group">
+            <label for="stopbits-select">Parada</label>
+            <select id="stopbits-select">
+              <option value="1" selected>1</option>
+              <option value="2">2</option>
+            </select>
+          </div>
+          <div class="control-group">
+            <label for="flow-select">Flujo</label>
+            <select id="flow-select">
+              <option value="none" selected>Ninguno</option>
+              <option value="rts-cts">RTS-CTS</option>
+              <option value="xon-xoff">XON-XOFF</option>
+            </select>
+          </div>
+          <button id="connect-button" class="btn btn-primary">Conectar</button>
+          <label class="simulate-toggle" title="Genera tramas TX/RX sintéticas sin hardware">
+            <input type="checkbox" id="simulate-toggle" />
+            <span class="toggle-track"><span class="toggle-thumb"></span></span>
+            <span>Simulación</span>
+          </label>
+        </div>
+      </section>
+
+      <!-- Zona 2: vista de tramas -->
+      <section class="zone zone-center">
+        <div class="filters">
+          <label for="direction-filter">Dirección</label>
+          <select id="direction-filter">
+            <option value="all" selected>Todo</option>
+            <option value="tx">Solo TX</option>
+            <option value="rx">Solo RX</option>
+          </select>
+          <input
+            type="text"
+            id="search-input"
+            placeholder="Buscar texto o hex (p. ej. 01 03 o GPGGA)…"
+          />
+        </div>
+        <div id="frame-container" class="frame-container">
+          <table class="frame-table">
+            <thead>
+              <tr>
+                <th class="col-idx">#</th>
+                <th class="col-time">Hora</th>
+                <th class="col-dir">Dir</th>
+                <th class="col-len">Longitud</th>
+                <th class="col-hex">Hexadecimal</th>
+                <th class="col-ascii">ASCII</th>
+              </tr>
+            </thead>
+            <tbody id="frame-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Zona 3: barra de estado + controles -->
+      <section class="zone zone-bottom">
+        <div class="status-bar">
+          <span class="status-dot dot-off" id="status-dot"></span>
+          <span class="status-text" id="status-text">Desconectado</span>
+          <span class="status-counters">
+            Bytes RX: <span id="bytes-rx">0</span>
+            <span class="sep">·</span>
+            Bytes TX: <span id="bytes-tx">0</span>
+            <span class="sep">·</span>
+            Tramas: <span id="frames-count">0</span>
+          </span>
+        </div>
+        <div class="bottom-controls">
+          <button id="pause-button" class="btn">Pausar</button>
+          <button id="clear-button" class="btn">Limpiar</button>
+          <button id="save-button" class="btn">Guardar</button>
+          <div class="send-group">
+            <input
+              type="text"
+              id="send-input"
+              placeholder="Texto o hex (p. ej. 01 03 00 00 00 0A C5 CD)"
+            />
+            <button id="send-button" class="btn btn-primary">Enviar</button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

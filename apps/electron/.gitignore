@@ -1,0 +1,15 @@
+# Dependencias y almacen local de pnpm / cache de npm
+node_modules/
+.pnpm-store/
+.pnpm-cache/
+.npm-cache/
+
+# Cache del binario de Electron
+.electron-cache/
+
+# Salida de electron-vite
+out/
+dist/
+
+# Logs
+*.log

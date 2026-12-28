@@ -11,6 +11,21 @@ Cada cambio relevante se anota aquí, con la versión y la fecha (formato `AAAA-
 
 ---
 
+## v0.2.0 — 2026-12-29 — Implementación de las 4 aplicaciones
+
+**Autor:** lead (agente) + subagentes (app-csharp, app-python, app-tauri, app-electron)
+
+- `apps/csharp-avalonia/` — C#/.NET 6 + Avalonia 11 (UI XAML, puerto real + simulación).
+- `apps/python-pyside6/` — Python + PySide6 (Qt Widgets + QSS, pyserial + simulación).
+- `apps/tauri/` — Tauri v2 (Rust `serialport` + frontend Vite/TS).
+- `apps/electron/` — Electron + TypeScript (electron-vite + serialport).
+- Cada app con su propio `README.md` (instalación, ejecución, estructura).
+- Verificación parcial: `cargo check` OK (Tauri), typecheck TS OK (Electron/Tauri),
+  lógica y módulos core verificados (C# y Python). El build de UI queda pendiente de
+  una pasada sin las restricciones del sandbox DSH.
+
+---
+
 ## v0.1.0 — 2026-12-28 — Esqueleto inicial
 
 **Autor:** lead (agente)

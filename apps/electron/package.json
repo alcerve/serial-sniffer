@@ -1,0 +1,25 @@
+{
+  "name": "serial-frame-sniffer-electron",
+  "version": "0.1.0",
+  "description": "Serial Frame Sniffer - Electron + TypeScript (monitor de tramas serie con modo simulacion)",
+  "main": "./out/main/index.js",
+  "author": "serial-sniffer",
+  "license": "UNLICENSED",
+  "private": true,
+  "scripts": {
+    "dev": "electron-vite dev",
+    "build": "electron-vite build",
+    "start": "electron-vite preview",
+    "typecheck": "tsc --noEmit -p tsconfig.node.json && tsc --noEmit -p tsconfig.web.json"
+  },
+  "dependencies": {
+    "serialport": "^12.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "electron": "^33.2.1",
+    "electron-vite": "^2.3.0",
+    "typescript": "^5.6.3",
+    "vite": "^5.4.11"
+  }
+}

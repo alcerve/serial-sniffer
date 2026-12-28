@@ -1,0 +1,5 @@
+# Generado por Cargo (artefactos de compilación)
+/target/
+
+# Generado por Tauri (esquemas para autocompletado de capabilities)
+/gen/schemas

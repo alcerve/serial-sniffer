@@ -1,0 +1,148 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:conv="clr-namespace:SerialFrameSniffer.Converters"
+        x:Class="SerialFrameSniffer.MainWindow"
+        Title="Serial Frame Sniffer"
+        Width="1120" Height="720"
+        MinWidth="940" MinHeight="560"
+        Background="#1E1E1E">
+
+    <Window.Resources>
+        <conv:DirectionBrushConverter x:Key="DirBrush" />
+    </Window.Resources>
+
+    <Grid RowDefinitions="Auto,*,Auto" Margin="10">
+
+        <!-- ===================== Zone 1: connection configuration ===================== -->
+        <Border Grid.Row="0"
+                Background="#252526" BorderBrush="#3F3F46" BorderThickness="1"
+                CornerRadius="6" Padding="12" Margin="0,0,0,10">
+            <StackPanel Spacing="8">
+                <Grid ColumnDefinitions="Auto,*">
+                    <TextBlock Text="Configuración de conexión" FontWeight="SemiBold" FontSize="15"
+                               Foreground="#E6E6E6" VerticalAlignment="Center" />
+                    <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Right" Spacing="8">
+                        <TextBlock Text="Simulación" VerticalAlignment="Center" Foreground="#C9C9C9" />
+                        <CheckBox x:Name="SimulationToggle" VerticalAlignment="Center"
+                                  Checked="OnSimulationChanged" Unchecked="OnSimulationChanged" />
+                    </StackPanel>
+                </Grid>
+
+                <WrapPanel>
+                    <StackPanel Orientation="Horizontal" Spacing="6" Margin="0,0,16,8">
+                        <TextBlock Text="Puerto:" VerticalAlignment="Center" Foreground="#C9C9C9" />
+                        <ComboBox x:Name="PortCombo" MinWidth="140" VerticalAlignment="Center" />
+                        <Button x:Name="RefreshPortsButton" Content="Refrescar" Click="OnRefreshPorts"
+                                VerticalAlignment="Center" />
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Spacing="6" Margin="0,0,16,8">
+                        <TextBlock Text="Baudios:" VerticalAlignment="Center" Foreground="#C9C9C9" />
+                        <ComboBox x:Name="BaudCombo" MinWidth="100" VerticalAlignment="Center" />
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Spacing="6" Margin="0,0,16,8">
+                        <TextBlock Text="Datos:" VerticalAlignment="Center" Foreground="#C9C9C9" />
+                        <ComboBox x:Name="DataBitsCombo" MinWidth="60" VerticalAlignment="Center" />
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Spacing="6" Margin="0,0,16,8">
+                        <TextBlock Text="Paridad:" VerticalAlignment="Center" Foreground="#C9C9C9" />
+                        <ComboBox x:Name="ParityCombo" MinWidth="90" VerticalAlignment="Center" />
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Spacing="6" Margin="0,0,16,8">
+                        <TextBlock Text="Stop:" VerticalAlignment="Center" Foreground="#C9C9C9" />
+                        <ComboBox x:Name="StopBitsCombo" MinWidth="60" VerticalAlignment="Center" />
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Spacing="6" Margin="0,0,16,8">
+                        <TextBlock Text="Flujo:" VerticalAlignment="Center" Foreground="#C9C9C9" />
+                        <ComboBox x:Name="FlowCombo" MinWidth="110" VerticalAlignment="Center" />
+                    </StackPanel>
+                    <Button x:Name="ConnectButton" Content="Conectar" Click="OnConnectClick"
+                            VerticalAlignment="Center" MinWidth="120" Classes="accent" />
+                </WrapPanel>
+            </StackPanel>
+        </Border>
+
+        <!-- ===================== Zone 2: frame list ===================== -->
+        <Border Grid.Row="1"
+                Background="#252526" BorderBrush="#3F3F46" BorderThickness="1"
+                CornerRadius="6" Padding="0">
+            <Grid RowDefinitions="Auto,Auto,*">
+
+                <!-- filter toolbar -->
+                <Grid Grid.Row="0" ColumnDefinitions="Auto,*" Margin="12,10,12,6">
+                    <StackPanel Orientation="Horizontal" Spacing="6">
+                        <TextBlock Text="Dirección:" VerticalAlignment="Center" Foreground="#C9C9C9" />
+                        <ComboBox x:Name="DirectionFilterCombo" MinWidth="100" VerticalAlignment="Center"
+                                  SelectionChanged="OnFilterChanged" />
+                    </StackPanel>
+                    <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="6" HorizontalAlignment="Right">
+                        <TextBlock Text="Buscar:" VerticalAlignment="Center" Foreground="#C9C9C9" />
+                        <TextBox x:Name="SearchBox" Watermark="texto o hex…" MinWidth="220"
+                                 VerticalAlignment="Center" TextChanged="OnSearchChanged" />
+                    </StackPanel>
+                </Grid>
+
+                <!-- column header -->
+                <Border Grid.Row="1" Background="#2D2D30" Padding="0,6" BorderBrush="#3F3F46" BorderThickness="0,1">
+                    <Grid ColumnDefinitions="50,110,48,70,*,*" Margin="12,0">
+                        <TextBlock Grid.Column="0" Text="#" Foreground="#9E9E9E" FontWeight="SemiBold" Margin="4,0" />
+                        <TextBlock Grid.Column="1" Text="Hora" Foreground="#9E9E9E" FontWeight="SemiBold" Margin="4,0" />
+                        <TextBlock Grid.Column="2" Text="Dir" Foreground="#9E9E9E" FontWeight="SemiBold" Margin="4,0" />
+                        <TextBlock Grid.Column="3" Text="Longitud" Foreground="#9E9E9E" FontWeight="SemiBold" Margin="4,0" />
+                        <TextBlock Grid.Column="4" Text="Hexadecimal" Foreground="#9E9E9E" FontWeight="SemiBold" Margin="4,0" />
+                        <TextBlock Grid.Column="5" Text="ASCII" Foreground="#9E9E9E" FontWeight="SemiBold" Margin="4,0" />
+                    </Grid>
+                </Border>
+
+                <ListBox x:Name="FrameList" Grid.Row="2" Background="Transparent" BorderThickness="0">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <Grid ColumnDefinitions="50,110,48,70,*,*" Margin="12,3">
+                                <TextBlock Grid.Column="0" Text="{Binding Index}" Foreground="#8A8A8A" Margin="4,0" />
+                                <TextBlock Grid.Column="1" Text="{Binding TimeText}" Foreground="#C9C9C9" Margin="4,0" />
+                                <TextBlock Grid.Column="2" Text="{Binding Direction}" FontWeight="SemiBold" Margin="4,0"
+                                           Foreground="{Binding IsTx, Converter={StaticResource DirBrush}}" />
+                                <TextBlock Grid.Column="3" Text="{Binding Length}" Foreground="#C9C9C9" Margin="4,0" />
+                                <TextBlock Grid.Column="4" Text="{Binding Hex}" Foreground="#E6E6E6"
+                                           FontFamily="Consolas,Menlo,monospace" Margin="4,0" />
+                                <TextBlock Grid.Column="5" Text="{Binding Ascii}" Foreground="#B0B0B0"
+                                           FontFamily="Consolas,Menlo,monospace" Margin="4,0" />
+                            </Grid>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </Grid>
+        </Border>
+
+        <!-- ===================== Zone 3: controls + status bar ===================== -->
+        <Border Grid.Row="2"
+                Background="#252526" BorderBrush="#3F3F46" BorderThickness="1"
+                CornerRadius="6" Padding="12" Margin="0,10,0,0">
+            <Grid RowDefinitions="Auto,Auto">
+
+                <Grid Grid.Row="0" ColumnDefinitions="Auto,Auto,Auto,*,Auto" Margin="0,0,0,8">
+                    <Button Grid.Column="0" x:Name="PauseButton" Content="Pausar" Click="OnPauseClick"
+                            MinWidth="90" Margin="0,0,8,0" />
+                    <Button Grid.Column="1" Content="Limpiar" Click="OnClearClick" MinWidth="90" Margin="0,0,8,0" />
+                    <Button Grid.Column="2" Content="Guardar" Click="OnSaveClick" MinWidth="90" Margin="0,0,16,0" />
+                    <TextBox Grid.Column="3" x:Name="SendBox" VerticalAlignment="Center"
+                             Watermark="Escriba datos a enviar (texto o hex)…" />
+                    <Button Grid.Column="4" Content="Enviar" Click="OnSendClick" MinWidth="90"
+                            Margin="8,0,0,0" Classes="accent" />
+                </Grid>
+
+                <Grid Grid.Row="1" ColumnDefinitions="Auto,*,Auto">
+                    <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="8">
+                        <Border x:Name="StatusDot" Width="10" Height="10" CornerRadius="5"
+                                Background="#6B7280" VerticalAlignment="Center" />
+                        <TextBlock x:Name="StatusText" Text="Desconectado" Foreground="#C9C9C9" VerticalAlignment="Center" />
+                    </StackPanel>
+                    <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="16">
+                        <TextBlock x:Name="RxCounter" Text="RX: 0 bytes" Foreground="#7DD3FC" VerticalAlignment="Center" />
+                        <TextBlock x:Name="TxCounter" Text="TX: 0 bytes" Foreground="#6EE7B7" VerticalAlignment="Center" />
+                        <TextBlock x:Name="FrameCounter" Text="Tramas: 0" Foreground="#C9C9C9" VerticalAlignment="Center" />
+                    </StackPanel>
+                </Grid>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>
