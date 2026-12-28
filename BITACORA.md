@@ -11,6 +11,15 @@ Cada cambio relevante se anota aquí, con la versión y la fecha (formato `AAAA-
 
 ---
 
+## v0.4.0 — 2026-12-29 — Publicado en GitHub
+
+**Autor:** lead (agente)
+
+- Repositorio creado y publicado: <https://github.com/alcerve/serial-sniffer> (público).
+- Rama `main` con todo el historial (4 aplicaciones + documentación + lanzador).
+
+---
+
 ## v0.3.0 — 2026-12-29 — Lanzador de doble clic
 
 **Autor:** lead (agente)
