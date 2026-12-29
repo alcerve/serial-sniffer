@@ -1,17 +1,34 @@
-"""Dark theme (QSS) and accent colors for the application."""
+"""Tema oscuro (QSS) y colores de acento de la aplicación."""
 
+# Habilita anotaciones de tipo diferidas.
 from __future__ import annotations
 
-# Direction colors (TX green / RX blue) and subtle row backgrounds.
-TX_COLOR = "#4ec9b0"
-RX_COLOR = "#61afef"
-TX_BG = "#1c2b25"
-RX_BG = "#1b2733"
-SEARCH_BG = "#5a3a1e"
+# Colores de dirección (TX en verde / RX en azul) y fondos de fila suaves.
+TX_COLOR = "#4ec9b0"  # Color del texto/acento de las tramas TX (verde azulado).
+RX_COLOR = "#61afef"  # Color del texto/acento de las tramas RX (azul).
+TX_BG = "#1c2b25"     # Fondo sutil de fila para tramas TX (tinte verde).
+RX_BG = "#1b2733"     # Fondo sutil de fila para tramas RX (tinte azul).
+SEARCH_BG = "#5a3a1e"  # Fondo de resaltado de las coincidencias de búsqueda (ámbar).
 
+# Familias de fuente monoespaciada (referencia; la fuente real se aplica en main_window.py).
 MONO_FONT_FAMILIES = "Consolas, 'Courier New', monospace"
 
 
+# Hoja de estilos QSS con el tema oscuro completo, aplicada a QApplication en main.py.
+#
+# El literal se conserva EXACTAMENTE como está (sin comentarios dentro), para no alterar
+# el valor de la cadena. Por secciones, estiliza:
+#   - Widgets base (fondo #1e1e1e, tipografía y color de texto globales).
+#   - QGroupBox (paneles de configuración con título azulado).
+#   - QLabel (etiquetas transparentes).
+#   - QPushButton (botón primario azul + variantes #danger y #ghost).
+#   - QComboBox / QSpinBox (desplegables y cajas numéricas).
+#   - QLineEdit (campos de texto con foco resaltado).
+#   - QCheckBox (casillas de verificación).
+#   - QTableWidget y QHeaderView (tabla de tramas y sus cabeceras).
+#   - QScrollBar (barras de desplazamiento vertical/horizontal).
+#   - QStatusBar (barra de estado inferior).
+#   - QToolTip (información emergente).
 DARK_QSS = """
 QWidget {
     background-color: #1e1e1e;

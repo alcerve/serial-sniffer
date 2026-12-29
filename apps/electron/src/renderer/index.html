@@ -1,8 +1,17 @@
 <!doctype html>
+<!-- ==========================================================================
+     Serial Frame Sniffer — interfaz (renderer).
+     Maqueta en 3 zonas:
+       1) Superior  (header.topbar)     → configuración de conexión.
+       2) Central   (main.frames)       → filtros + tabla de tramas.
+       3) Inferior  (footer.bottombar)  → barra de estado + controles.
+     Los "id" de cada elemento son los que referencia renderer/src/main.ts.
+     ========================================================================== -->
 <html lang="es">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Política de seguridad: solo se permite cargar recursos locales. -->
     <meta
       http-equiv="Content-Security-Policy"
       content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:"
@@ -11,14 +20,17 @@
   </head>
   <body>
     <div class="app">
-      <!-- Zona superior: configuracion de conexion -->
+      <!-- ================= Zona superior: configuración de conexión ================= -->
       <header class="topbar">
+        <!-- Marca: punto de color + título de la ventana. -->
         <div class="brand">
           <span class="brand-dot"></span>
           <h1>Serial Frame Sniffer</h1>
         </div>
 
+        <!-- Controles de configuración del puerto. -->
         <div class="config">
+          <!-- Selector de puerto + botón de refrescar. -->
           <div class="field">
             <label for="port-select">Puerto</label>
             <div class="port-row">
@@ -27,6 +39,7 @@
             </div>
           </div>
 
+          <!-- Velocidad en baudios. -->
           <div class="field">
             <label for="baud-select">Baudios</label>
             <select id="baud-select">
@@ -39,6 +52,7 @@
             </select>
           </div>
 
+          <!-- Bits de datos. -->
           <div class="field">
             <label for="data-bits-select">Datos</label>
             <select id="data-bits-select">
@@ -47,6 +61,7 @@
             </select>
           </div>
 
+          <!-- Paridad. -->
           <div class="field">
             <label for="parity-select">Paridad</label>
             <select id="parity-select">
@@ -56,6 +71,7 @@
             </select>
           </div>
 
+          <!-- Bits de parada. -->
           <div class="field">
             <label for="stop-bits-select">Stop</label>
             <select id="stop-bits-select">
@@ -64,6 +80,7 @@
             </select>
           </div>
 
+          <!-- Control de flujo. -->
           <div class="field">
             <label for="flow-select">Control de flujo</label>
             <select id="flow-select">
@@ -73,8 +90,10 @@
             </select>
           </div>
 
+          <!-- Botón Conectar/Desconectar (cambia de texto según el estado). -->
           <button id="btn-connect" class="btn btn-primary" type="button">Conectar</button>
 
+          <!-- Interruptor de modo simulación. -->
           <div class="field sim-field">
             <label class="switch" for="sim-toggle">
               <input id="sim-toggle" type="checkbox" />
@@ -85,8 +104,9 @@
         </div>
       </header>
 
-      <!-- Zona central: vista de tramas -->
+      <!-- ================= Zona central: vista de tramas ================= -->
       <main class="frames">
+        <!-- Filtros: por dirección y búsqueda de texto/hex. -->
         <div class="filters">
           <select id="dir-filter" aria-label="Filtro por dirección">
             <option value="all" selected>Todo</option>
@@ -96,6 +116,7 @@
           <input id="search-input" type="text" placeholder="Buscar en hex o ASCII…" />
         </div>
 
+        <!-- Contenedor con scroll de la tabla de tramas. -->
         <div class="frame-table-wrap" id="frame-scroll">
           <table class="frame-table">
             <thead>
@@ -108,14 +129,17 @@
                 <th class="col-ascii">ASCII</th>
               </tr>
             </thead>
+            <!-- Las filas se generan dinámicamente desde renderer/src/main.ts. -->
             <tbody id="frame-tbody"></tbody>
           </table>
+          <!-- Mensaje que se muestra cuando no hay ninguna trama. -->
           <div id="empty-state" class="empty-state">Sin tramas. Conecta un puerto o activa la simulación.</div>
         </div>
       </main>
 
-      <!-- Zona inferior: estado + controles -->
+      <!-- ================= Zona inferior: estado + controles ================= -->
       <footer class="bottombar">
+        <!-- Barra de estado: punto, texto y contadores. -->
         <div class="status">
           <span id="status-dot" class="status-dot status-off"></span>
           <span id="status-text">Desconectado</span>
@@ -124,9 +148,11 @@
           <span>bytes TX: <b id="bytes-tx">0</b></span>
           <span>tramas: <b id="frame-count">0</b></span>
           <span>tramas/s: <b id="fps">0</b></span>
+          <!-- Mensaje transitorio (errores, guardado, etc.). -->
           <span id="status-msg" class="status-msg"></span>
         </div>
 
+        <!-- Controles: pausar, limpiar, guardar y enviar. -->
         <div class="controls">
           <button id="btn-pause" class="btn" type="button">Pausar</button>
           <button id="btn-clear" class="btn" type="button">Limpiar</button>
@@ -137,6 +163,7 @@
       </footer>
     </div>
 
+    <!-- Punto de entrada del renderer (módulo que Vite empaqueta). -->
     <script type="module" src="./src/main.ts"></script>
   </body>
 </html>

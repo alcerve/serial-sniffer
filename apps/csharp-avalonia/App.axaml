@@ -1,7 +1,13 @@
+<!--
+  Raíz de la aplicación Avalonia.
+  RequestedThemeVariant="Dark" fija el tema oscuro para toda la interfaz;
+  el FluentTheme lo respeta automáticamente.
+-->
 <Application xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              x:Class="SerialFrameSniffer.App"
              RequestedThemeVariant="Dark">
+    <!-- Estilos globales de la aplicación: tema Fluent (oscuro, por el atributo anterior). -->
     <Application.Styles>
         <FluentTheme />
     </Application.Styles>

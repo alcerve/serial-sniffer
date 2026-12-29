@@ -38,16 +38,19 @@ goto volver
 echo.
 echo  [Python / PySide6] Preparando...
 cd /d "%~dp0apps\python-pyside6"
-if not exist ".venv\Scripts\python.exe" (
-    echo    Creando entorno virtual...
-    python -m venv .venv
-)
+if not exist ".venv\Scripts\python.exe" goto py_setup
 ".venv\Scripts\python.exe" -c "import PySide6" >nul 2>&1
-if errorlevel 1 (
-    echo    Instalando dependencias (PySide6 + pyserial), tarda un poco...
-    ".venv\Scripts\python.exe" -m pip install --upgrade pip
-    ".venv\Scripts\python.exe" -m pip install -r requirements.txt
-)
+if errorlevel 1 goto py_setup
+goto py_run
+
+:py_setup
+echo    Recreando entorno virtual e instalando PySide6 (la primera vez tarda 1-2 min)...
+if exist ".venv" rmdir /s /q ".venv"
+python -m venv .venv
+".venv\Scripts\python.exe" -m pip install --upgrade pip
+".venv\Scripts\python.exe" -m pip install PySide6 pyserial
+
+:py_run
 ".venv\Scripts\python.exe" main.py
 goto volver
 

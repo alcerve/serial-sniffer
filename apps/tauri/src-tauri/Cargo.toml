@@ -1,23 +1,38 @@
+# Manifiesto del crate Rust (backend Tauri).
+# Declara el paquete, el tipo de librería y las dependencias.
+
 [package]
+# Nombre del crate (en kebab-case).
 name = "serial-frame-sniffer-tauri"
+# Versión de la aplicación.
 version = "1.0.0"
+# Descripción corta.
 description = "Serial Frame Sniffer - Tauri v2 (Rust + web)"
+# Autor(es).
 authors = ["Serial Sniffer"]
+# Edición del lenguaje Rust (2021).
 edition = "2021"
 
 [lib]
+# Nombre de la librería (referenciado desde main.rs como `serial_frame_sniffer_lib`).
 name = "serial_frame_sniffer_lib"
+# Tipos de artefactos que produce: librería estática, dinámica (cdylib) y rlib.
 crate-type = ["staticlib", "cdylib", "rlib"]
 
 [build-dependencies]
+# Script de build de Tauri (lee tauri.conf.json y genera recursos de Windows).
 tauri-build = { version = "2", features = [] }
 
 [dependencies]
+# Framework Tauri v2 (versión fijada para evitar conflictos de resolución conocidos).
 tauri = { version = "2.13.1", features = [] }
+# Serialización/deserialización con la macro `derive` para los tipos IPC.
 serde = { version = "1", features = ["derive"] }
+# Acceso a puertos serie (listar, abrir, leer, escribir).
 serialport = "4"
 
 [profile.release]
+# En release: menos unidades de compilación, LTO y stripping para reducir tamaño.
 codegen-units = 1
 lto = true
 strip = true

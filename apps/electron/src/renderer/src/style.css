@@ -1,19 +1,28 @@
+/* ==========================================================================
+   Serial Frame Sniffer — tema oscuro.
+   Variables globales de paleta (fondo, texto, acentos y colores TX/RX) y
+   estilos de las tres zonas. Los colores TX (verde) y RX (azul) diferencian
+   la dirección de cada trama en la tabla.
+   ========================================================================== */
+
+/* --- Paleta y variables de diseño ---------------------------------------- */
 :root {
-  --bg: #16181d;
-  --bg-elevated: #1c1f25;
-  --panel: #21242c;
-  --border: #2e323b;
-  --border-soft: #262a32;
-  --text: #d8dbe2;
-  --text-muted: #8b929e;
-  --accent: #4d8dff;
-  --accent-hover: #3f7df0;
-  --tx: #4fd08a;
-  --rx: #5aa7ff;
-  --danger: #ff6b6b;
-  --mono: 'Cascadia Mono', 'JetBrains Mono', Consolas, 'Courier New', monospace;
+  --bg: #16181d;             /* fondo principal */
+  --bg-elevated: #1c1f25;    /* cabeceras y barra de estado */
+  --panel: #21242c;          /* controles de formulario */
+  --border: #2e323b;         /* bordes fuertes */
+  --border-soft: #262a32;    /* bordes suaves (filas) */
+  --text: #d8dbe2;           /* texto principal */
+  --text-muted: #8b929e;     /* texto secundario */
+  --accent: #4d8dff;         /* acento azul */
+  --accent-hover: #3f7df0;   /* acento al pasar el ratón */
+  --tx: #4fd08a;             /* color de tramas TX (verde) */
+  --rx: #5aa7ff;             /* color de tramas RX (azul) */
+  --danger: #ff6b6b;         /* rojo para estados activos (pausa) */
+  --mono: 'Cascadia Mono', 'JetBrains Mono', Consolas, 'Courier New', monospace; /* monoespaciada */
 }
 
+/* --- Reset básico --------------------------------------------------------- */
 * {
   box-sizing: border-box;
 }
@@ -30,16 +39,19 @@ body {
   font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
   font-size: 13px;
   -webkit-font-smoothing: antialiased;
-  user-select: none;
+  user-select: none; /* evita seleccionar texto accidentalmente en la UI */
 }
 
+/* --- Contenedor raíz: columna de 3 zonas ---------------------------------- */
 .app {
   display: flex;
   flex-direction: column;
   height: 100vh;
 }
 
-/* ---------- Zona superior ---------- */
+/* ==========================================================================
+   1) Zona superior (configuración de conexión)
+   ========================================================================== */
 .topbar {
   display: flex;
   align-items: center;
@@ -47,9 +59,10 @@ body {
   padding: 10px 16px;
   background: var(--bg-elevated);
   border-bottom: 1px solid var(--border);
-  flex-wrap: wrap;
+  flex-wrap: wrap; /* se repliega en ventanas estrechas */
 }
 
+/* --- Marca y título ------------------------------------------------------- */
 .brand {
   display: flex;
   align-items: center;
@@ -57,6 +70,7 @@ body {
   margin-right: 6px;
 }
 
+/* Punto luminoso que precede al título. */
 .brand-dot {
   width: 10px;
   height: 10px;
@@ -73,20 +87,23 @@ body {
   white-space: nowrap;
 }
 
+/* --- Fila de configuración ------------------------------------------------- */
 .config {
   display: flex;
   align-items: flex-end;
   gap: 12px;
   flex-wrap: wrap;
-  flex: 1;
+  flex: 1; /* ocupa el espacio restante de la cabecera */
 }
 
+/* Cada campo (etiqueta + control) se apila verticalmente. */
 .field {
   display: flex;
   flex-direction: column;
   gap: 4px;
 }
 
+/* Etiqueta de campo (excepto el interruptor, que usa su propia etiqueta). */
 .field > label:not(.switch) {
   font-size: 10px;
   text-transform: uppercase;
@@ -94,12 +111,15 @@ body {
   color: var(--text-muted);
 }
 
+/* Selector de puerto + botón Refrescar en línea. */
 .port-row {
   display: flex;
   gap: 6px;
 }
 
-/* ---------- Controles de formulario ---------- */
+/* ==========================================================================
+   Controles de formulario (selects e inputs)
+   ========================================================================== */
 select,
 input[type='text'] {
   background: var(--panel);
@@ -117,21 +137,25 @@ select {
   min-width: 96px;
 }
 
+/* Resalta el borde del control que tiene el foco. */
 select:focus,
 input[type='text']:focus {
   border-color: var(--accent);
 }
 
+/* Aspecto de controles deshabilitados. */
 select:disabled,
 input:disabled {
   opacity: 0.45;
   cursor: not-allowed;
 }
 
+/* El selector de puerto necesita un poco más de ancho. */
 #port-select {
   min-width: 150px;
 }
 
+/* --- Botones --------------------------------------------------------------- */
 .btn {
   background: var(--panel);
   color: var(--text);
@@ -154,6 +178,7 @@ input:disabled {
   cursor: not-allowed;
 }
 
+/* Botón principal (acento azul). */
 .btn-primary {
   background: var(--accent);
   border-color: var(--accent);
@@ -166,15 +191,18 @@ input:disabled {
   border-color: var(--accent-hover);
 }
 
+/* Botón en estado activo (p. ej. "Reanudar" mientras está en pausa). */
 .btn-active {
   background: var(--danger);
   border-color: var(--danger);
   color: #fff;
 }
 
-/* ---------- Interruptor de simulacion ---------- */
+/* ==========================================================================
+   Interruptor de simulación
+   ========================================================================== */
 .sim-field {
-  flex-direction: row;
+  flex-direction: row; /* etiqueta e interruptor en horizontal */
   align-items: center;
   gap: 8px;
   padding-bottom: 4px;
@@ -185,6 +213,7 @@ input:disabled {
   white-space: nowrap;
 }
 
+/* Contenedor del interruptor (checkbox visualmente oculto + pista). */
 .switch {
   position: relative;
   display: inline-block;
@@ -192,12 +221,14 @@ input:disabled {
   height: 22px;
 }
 
+/* El checkbox real queda invisible (solo accesible). */
 .switch input {
   opacity: 0;
   width: 0;
   height: 0;
 }
 
+/* Pista del interruptor. */
 .slider {
   position: absolute;
   cursor: pointer;
@@ -207,6 +238,7 @@ input:disabled {
   transition: background 0.2s;
 }
 
+/* Pompa del interruptor. */
 .slider::before {
   content: '';
   position: absolute;
@@ -219,27 +251,33 @@ input:disabled {
   transition: transform 0.2s;
 }
 
+/* Estado activado: pista azul. */
 .switch input:checked + .slider {
   background: var(--accent);
 }
 
+/* Estado activado: la pompa se desplaza a la derecha. */
 .switch input:checked + .slider::before {
   transform: translateX(20px);
 }
 
+/* Estado deshabilitado. */
 .switch input:disabled + .slider {
   opacity: 0.45;
   cursor: not-allowed;
 }
 
-/* ---------- Zona central ---------- */
+/* ==========================================================================
+   2) Zona central (filtros + tabla de tramas)
+   ========================================================================== */
 .frames {
-  flex: 1;
+  flex: 1; /* ocupa todo el alto disponible entre cabecera y pie */
   display: flex;
   flex-direction: column;
-  min-height: 0;
+  min-height: 0; /* permite que el scroll interno funcione */
 }
 
+/* --- Barra de filtros ------------------------------------------------------ */
 .filters {
   display: flex;
   align-items: center;
@@ -254,18 +292,21 @@ input:disabled {
   background: var(--bg-elevated);
 }
 
+/* --- Contenedor con scroll de la tabla ------------------------------------- */
 .frame-table-wrap {
   flex: 1;
   overflow-y: auto;
-  position: relative;
+  position: relative; /* referencia para el estado vacío superpuesto */
 }
 
+/* --- Tabla ---------------------------------------------------------------- */
 .frame-table {
   width: 100%;
   border-collapse: collapse;
-  table-layout: fixed;
+  table-layout: fixed; /* anchos fijos por columna */
 }
 
+/* Cabecera fija (sticky) al hacer scroll. */
 .frame-table thead th {
   position: sticky;
   top: 0;
@@ -280,23 +321,27 @@ input:disabled {
   z-index: 1;
 }
 
+/* Celdas del cuerpo. */
 .frame-table td {
   padding: 5px 10px;
   border-bottom: 1px solid var(--border-soft);
   white-space: nowrap;
   overflow: hidden;
-  text-overflow: ellipsis;
+  text-overflow: ellipsis; /* recorta con "..." el texto largo */
   vertical-align: middle;
 }
 
+/* Fila par ligeramente más clara (efecto cebra sutil). */
 .frame-table tbody tr:nth-child(even) {
   background: rgba(255, 255, 255, 0.015);
 }
 
+/* Resalte de la fila bajo el cursor. */
 .frame-table tbody tr:hover {
   background: rgba(255, 255, 255, 0.05);
 }
 
+/* --- Anchos y estilo por columna ------------------------------------------- */
 .col-idx {
   width: 64px;
   color: var(--text-muted);
@@ -305,7 +350,7 @@ input:disabled {
 .col-time {
   width: 108px;
   color: var(--text-muted);
-  font-variant-numeric: tabular-nums;
+  font-variant-numeric: tabular-nums; /* dígitos de ancho fijo */
 }
 
 .col-dir {
@@ -327,12 +372,14 @@ input:disabled {
   width: auto;
 }
 
+/* Hex y ASCII en fuente monoespaciada. */
 .col-hex,
 .col-ascii {
   font-family: var(--mono);
   font-size: 12.5px;
 }
 
+/* Colores por dirección: TX verde, RX azul. */
 .row-tx .col-hex,
 .row-tx .col-ascii {
   color: var(--tx);
@@ -351,6 +398,7 @@ input:disabled {
   color: var(--rx);
 }
 
+/* Resalte de las coincidencias de búsqueda. */
 mark {
   background: #f5c518;
   color: #16181d;
@@ -358,6 +406,7 @@ mark {
   padding: 0 1px;
 }
 
+/* Mensaje de "sin tramas", superpuesto al área de la tabla. */
 .empty-state {
   position: absolute;
   inset: 0;
@@ -366,10 +415,12 @@ mark {
   justify-content: center;
   color: var(--text-muted);
   font-size: 14px;
-  pointer-events: none;
+  pointer-events: none; /* no bloquea los clics */
 }
 
-/* ---------- Zona inferior ---------- */
+/* ==========================================================================
+   3) Zona inferior (barra de estado + controles)
+   ========================================================================== */
 .bottombar {
   border-top: 1px solid var(--border);
   background: var(--bg-elevated);
@@ -379,6 +430,7 @@ mark {
   gap: 8px;
 }
 
+/* --- Barra de estado ------------------------------------------------------- */
 .status {
   display: flex;
   align-items: center;
@@ -392,6 +444,7 @@ mark {
   font-variant-numeric: tabular-nums;
 }
 
+/* Punto de estado (gris/verde/azul según el estado). */
 .status-dot {
   width: 9px;
   height: 9px;
@@ -418,24 +471,28 @@ mark {
   font-weight: 600;
 }
 
+/* Separador vertical entre el estado y los contadores. */
 .sep {
   width: 1px;
   height: 14px;
   background: var(--border);
 }
 
+/* Mensaje transitorio alineado a la derecha. */
 .status-msg {
   margin-left: auto;
   color: var(--tx);
   font-style: italic;
 }
 
+/* --- Controles ------------------------------------------------------------- */
 .controls {
   display: flex;
   align-items: center;
   gap: 8px;
 }
 
+/* Campo de envío: crece para ocupar el ancho disponible. */
 #send-input {
   flex: 1;
   background: var(--panel);

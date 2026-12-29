@@ -11,6 +11,18 @@ Cada cambio relevante se anota aquí, con la versión y la fecha (formato `AAAA-
 
 ---
 
+## v0.5.0 — 2026-12-29 — Documentación profunda + arreglos
+
+**Autor:** lead (agente) + subagentes
+
+- `GUIA_DEL_CODIGO.md` por app (C#, Python, Tauri, Electron): propósito, árbol de ficheros y flujo de datos.
+- Comentarios de bloque y línea a línea en todo el código (en español), sin tocar la lógica.
+- Arreglo Tauri: `vite.config.ts` ignora `src-tauri` en el watcher (evita el error EBUSY) y `tauri.conf.json` usa `npm` (antes `pnpm`) para ser coherente con el lanzador.
+- Arreglo `lanzar.bat` (Python): recrea el venv e instala PySide6 si falta.
+- Verificación: `dotnet build` 0/0 (C#), `py_compile` OK (Python), typecheck exit 0 (Electron), `cargo check` + `tsc` exit 0 (Tauri).
+
+---
+
 ## v0.4.0 — 2026-12-29 — Publicado en GitHub
 
 **Autor:** lead (agente)

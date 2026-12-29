@@ -1,3 +1,10 @@
+<!--
+  Ventana principal "Serial Frame Sniffer".
+  Distribución en 3 zonas (rejilla con filas Auto,*,Auto):
+    1. Superior  -> configuración de conexión + interruptor de simulación.
+    2. Central   -> lista de tramas (ocupa todo el espacio restante).
+    3. Inferior  -> controles (pausar/limpiar/guardar/enviar) + barra de estado.
+-->
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:conv="clr-namespace:SerialFrameSniffer.Converters"
@@ -7,17 +14,20 @@
         MinWidth="940" MinHeight="560"
         Background="#1E1E1E">
 
+    <!-- Recursos de la ventana: convertidor que pinta TX/RX con su color de acento. -->
     <Window.Resources>
         <conv:DirectionBrushConverter x:Key="DirBrush" />
     </Window.Resources>
 
+    <!-- Rejilla raíz: 3 filas (configuración, tramas, estado). -->
     <Grid RowDefinitions="Auto,*,Auto" Margin="10">
 
-        <!-- ===================== Zone 1: connection configuration ===================== -->
+        <!-- ===================== Zona 1: configuración de conexión ===================== -->
         <Border Grid.Row="0"
                 Background="#252526" BorderBrush="#3F3F46" BorderThickness="1"
                 CornerRadius="6" Padding="12" Margin="0,0,0,10">
             <StackPanel Spacing="8">
+                <!-- Título de la zona y, a la derecha, el interruptor de simulación. -->
                 <Grid ColumnDefinitions="Auto,*">
                     <TextBlock Text="Configuración de conexión" FontWeight="SemiBold" FontSize="15"
                                Foreground="#E6E6E6" VerticalAlignment="Center" />
@@ -28,46 +38,54 @@
                     </StackPanel>
                 </Grid>
 
+                <!-- Fila de parámetros del puerto serie: se adapta al ancho disponible. -->
                 <WrapPanel>
+                    <!-- Puerto disponible + botón Refrescar. -->
                     <StackPanel Orientation="Horizontal" Spacing="6" Margin="0,0,16,8">
                         <TextBlock Text="Puerto:" VerticalAlignment="Center" Foreground="#C9C9C9" />
                         <ComboBox x:Name="PortCombo" MinWidth="140" VerticalAlignment="Center" />
                         <Button x:Name="RefreshPortsButton" Content="Refrescar" Click="OnRefreshPorts"
                                 VerticalAlignment="Center" />
                     </StackPanel>
+                    <!-- Baudios. -->
                     <StackPanel Orientation="Horizontal" Spacing="6" Margin="0,0,16,8">
                         <TextBlock Text="Baudios:" VerticalAlignment="Center" Foreground="#C9C9C9" />
                         <ComboBox x:Name="BaudCombo" MinWidth="100" VerticalAlignment="Center" />
                     </StackPanel>
+                    <!-- Bits de datos. -->
                     <StackPanel Orientation="Horizontal" Spacing="6" Margin="0,0,16,8">
                         <TextBlock Text="Datos:" VerticalAlignment="Center" Foreground="#C9C9C9" />
                         <ComboBox x:Name="DataBitsCombo" MinWidth="60" VerticalAlignment="Center" />
                     </StackPanel>
+                    <!-- Paridad. -->
                     <StackPanel Orientation="Horizontal" Spacing="6" Margin="0,0,16,8">
                         <TextBlock Text="Paridad:" VerticalAlignment="Center" Foreground="#C9C9C9" />
                         <ComboBox x:Name="ParityCombo" MinWidth="90" VerticalAlignment="Center" />
                     </StackPanel>
+                    <!-- Bits de parada. -->
                     <StackPanel Orientation="Horizontal" Spacing="6" Margin="0,0,16,8">
                         <TextBlock Text="Stop:" VerticalAlignment="Center" Foreground="#C9C9C9" />
                         <ComboBox x:Name="StopBitsCombo" MinWidth="60" VerticalAlignment="Center" />
                     </StackPanel>
+                    <!-- Control de flujo. -->
                     <StackPanel Orientation="Horizontal" Spacing="6" Margin="0,0,16,8">
                         <TextBlock Text="Flujo:" VerticalAlignment="Center" Foreground="#C9C9C9" />
                         <ComboBox x:Name="FlowCombo" MinWidth="110" VerticalAlignment="Center" />
                     </StackPanel>
+                    <!-- Botón Conectar/Desconectar (clase "accent" = botón destacado de Fluent). -->
                     <Button x:Name="ConnectButton" Content="Conectar" Click="OnConnectClick"
                             VerticalAlignment="Center" MinWidth="120" Classes="accent" />
                 </WrapPanel>
             </StackPanel>
         </Border>
 
-        <!-- ===================== Zone 2: frame list ===================== -->
+        <!-- ===================== Zona 2: lista de tramas ===================== -->
         <Border Grid.Row="1"
                 Background="#252526" BorderBrush="#3F3F46" BorderThickness="1"
                 CornerRadius="6" Padding="0">
             <Grid RowDefinitions="Auto,Auto,*">
 
-                <!-- filter toolbar -->
+                <!-- Barra de filtros: dirección y búsqueda. -->
                 <Grid Grid.Row="0" ColumnDefinitions="Auto,*" Margin="12,10,12,6">
                     <StackPanel Orientation="Horizontal" Spacing="6">
                         <TextBlock Text="Dirección:" VerticalAlignment="Center" Foreground="#C9C9C9" />
@@ -81,7 +99,7 @@
                     </StackPanel>
                 </Grid>
 
-                <!-- column header -->
+                <!-- Cabecera de columnas de la tabla de tramas. -->
                 <Border Grid.Row="1" Background="#2D2D30" Padding="0,6" BorderBrush="#3F3F46" BorderThickness="0,1">
                     <Grid ColumnDefinitions="50,110,48,70,*,*" Margin="12,0">
                         <TextBlock Grid.Column="0" Text="#" Foreground="#9E9E9E" FontWeight="SemiBold" Margin="4,0" />
@@ -93,6 +111,8 @@
                     </Grid>
                 </Border>
 
+                <!-- Lista de tramas: cada fila es una plantilla con las 6 columnas.
+                     La columna "Dir" se colorea con el convertidor DirBrush (verde TX / azul RX). -->
                 <ListBox x:Name="FrameList" Grid.Row="2" Background="Transparent" BorderThickness="0">
                     <ListBox.ItemTemplate>
                         <DataTemplate>
@@ -113,12 +133,13 @@
             </Grid>
         </Border>
 
-        <!-- ===================== Zone 3: controls + status bar ===================== -->
+        <!-- ===================== Zona 3: controles + barra de estado ===================== -->
         <Border Grid.Row="2"
                 Background="#252526" BorderBrush="#3F3F46" BorderThickness="1"
                 CornerRadius="6" Padding="12" Margin="0,10,0,0">
             <Grid RowDefinitions="Auto,Auto">
 
+                <!-- Fila de controles: pausar, limpiar, guardar y envío. -->
                 <Grid Grid.Row="0" ColumnDefinitions="Auto,Auto,Auto,*,Auto" Margin="0,0,0,8">
                     <Button Grid.Column="0" x:Name="PauseButton" Content="Pausar" Click="OnPauseClick"
                             MinWidth="90" Margin="0,0,8,0" />
@@ -130,6 +151,7 @@
                             Margin="8,0,0,0" Classes="accent" />
                 </Grid>
 
+                <!-- Barra de estado: indicador + estado a la izquierda, contadores a la derecha. -->
                 <Grid Grid.Row="1" ColumnDefinitions="Auto,*,Auto">
                     <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="8">
                         <Border x:Name="StatusDot" Width="10" Height="10" CornerRadius="5"
