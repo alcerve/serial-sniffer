@@ -44,11 +44,11 @@ if errorlevel 1 goto py_setup
 goto py_run
 
 :py_setup
-echo    Recreando entorno virtual e instalando PySide6 (la primera vez tarda 1-2 min)...
+echo    Recreando entorno virtual e instalando PySide6 (la primera vez tarda unos minutos)...
 if exist ".venv" rmdir /s /q ".venv"
 python -m venv .venv
-".venv\Scripts\python.exe" -m pip install --upgrade pip
-".venv\Scripts\python.exe" -m pip install PySide6 pyserial
+".venv\Scripts\python.exe" -m pip install --upgrade pip --disable-pip-version-check
+".venv\Scripts\python.exe" -m pip install --disable-pip-version-check -r requirements.txt
 
 :py_run
 ".venv\Scripts\python.exe" main.py

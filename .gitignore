@@ -40,3 +40,7 @@ target/
 # ---- Capturas generadas por las apps ----
 capturas/
 *.log
+
+# ---- Temporales de instalación ----
+.tmp-pip/
+.pip-install.log
